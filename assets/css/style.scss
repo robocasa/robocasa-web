@@ -1326,6 +1326,112 @@ body.rc-leaderboard-page-body .main-content {
   font-size: 0.94rem;
 }
 
+/* Phone: compact table, Rank and Model pinned while the rest scrolls. */
+@media (max-width: 700px) {
+  .rc-lb-table {
+    width: 50.8rem;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .rc-lb-table col:nth-child(1) { width: 2.9rem !important; }
+  .rc-lb-table col:nth-child(2) { width: 10rem !important; }
+  .rc-lb-table col:nth-child(3) { width: 4.4rem !important; }
+  .rc-lb-table col:nth-child(4) { width: 7.5rem !important; }
+  .rc-lb-table col:nth-child(5) { width: 4.6rem !important; }
+  .rc-lb-table col:nth-child(6) { width: 5rem !important; }
+  .rc-lb-table col:nth-child(7) { width: 5.8rem !important; }
+  .rc-lb-table col:nth-child(8) { width: 6.2rem !important; }
+  .rc-lb-table col:nth-child(9) { width: 4.4rem !important; }
+
+  .rc-lb-table th,
+  .rc-lb-table td {
+    padding: 0.5rem 0.4rem;
+  }
+
+  .rc-lb-table thead th {
+    font-size: 0.72rem;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .rc-lb-table thead th:nth-child(-n+2) {
+    white-space: nowrap;
+  }
+
+  .rc-lb-table tbody td,
+  .rc-lb-policy-name,
+  .rc-lb-metric,
+  .rc-lb-rank-badge {
+    font-size: 0.78rem;
+  }
+
+  .rc-lb-rank-1,
+  .rc-lb-rank-2,
+  .rc-lb-rank-3 {
+    font-size: 1.05rem;
+  }
+
+  .rc-lb-type-badge {
+    font-size: 0.62rem;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .rc-lb-score-pill {
+    min-width: 0;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .rc-lb-policy-cell {
+    gap: 0.35rem;
+  }
+
+  .rc-lb-policy-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.4rem;
+  }
+
+  .rc-lb-policy-icon img {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .rc-lb-policy-name {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  /* Pinned columns need an opaque background so scrolled cells pass under them. */
+  .rc-lb-table th:nth-child(-n+2),
+  .rc-lb-table td:nth-child(-n+2) {
+    position: sticky;
+    z-index: 1;
+  }
+
+  .rc-lb-table td:nth-child(-n+2) {
+    background: inherit;
+  }
+
+  .rc-lb-table th:nth-child(1),
+  .rc-lb-table td:nth-child(1) {
+    left: 0;
+  }
+
+  .rc-lb-table th:nth-child(2),
+  .rc-lb-table td:nth-child(2) {
+    left: 2.9rem;
+    box-shadow: 4px 0 6px -4px rgba(17, 24, 39, 0.25);
+  }
+
+  .rc-lb-table thead th:nth-child(-n+2) {
+    z-index: 2;
+  }
+}
+
 .rc-lb-footnote {
   margin: 0;
   padding-top: 0.9rem;
