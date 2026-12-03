@@ -134,8 +134,8 @@ policies:
   accent: '#033a8c'
   wandb: N/A
 - rank: 7
-  name: Innata-0-WAM (RoboCasa365)
-  short_name: Innata-0-WAM (RoboCasa365)
+  name: Innata-0-WAM
+  short_name: Innata-0-WAM
   model_type: WAM
   color: '#64748b'
   score: 61.0
