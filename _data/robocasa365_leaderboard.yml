@@ -29,7 +29,7 @@ policies:
 - rank: 2
   name: Cog-WM LHMM
   short_name: Cog-WM LHMM
-  model_type: Agent + VLA
+  model_type: Agent + WM
   color: '#64748b'
   score: 65.1
   atomic_seen: 87.3
@@ -44,10 +44,9 @@ policies:
   checkpoint_url: https://huggingface.co/dingli123/Cog-WM-LHMM/tree/54c6b3062791b645e98f3c3ab684766f46dcd80e
   open_source: 'no'
   type: agentic
-  submitter: EBKernel Cog-WM Team
+  submitter: Cog-WM Team
   icon: Cog-WM-LHMM_2026_11_04.png
   accent: '#a62727'
-  hidden: true
 - rank: 3
   name: Awomo-0.5I
   short_name: Awomo-0.5I
