@@ -31,9 +31,9 @@ policies:
   short_name: Cog-WM LHMM
   model_type: Agent + WM
   color: '#64748b'
-  score: 65.1
+  score: 65.2
   atomic_seen: 87.3
-  composite_seen: 65.38
+  composite_seen: 65.4
   composite_unseen: 40.0
   training_config:
     batch_size: 512
