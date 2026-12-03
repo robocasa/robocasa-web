@@ -230,6 +230,10 @@ Composite tasks involve sequencing skills to solve semantically meaningful activ
 }
 ```
 
+# Contact
+
+<p style="font-size: 0.9em;">If you have any questions about RoboCasa, reach out at <a href="mailto:robocasa@googlegroups.com">robocasa@googlegroups.com</a>.</p>
+
 <script>
   var video_slides = document.getElementsByClassName("video-slide-wrapper");
   var buttons = [null, null];
