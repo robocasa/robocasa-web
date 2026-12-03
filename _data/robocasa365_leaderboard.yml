@@ -29,7 +29,7 @@ policies:
 - rank: 2
   name: Cog-WM LHMM
   short_name: Cog-WM LHMM
-  model_type: Agent + WM
+  model_type: Agent + WAM
   color: '#64748b'
   score: 65.2
   atomic_seen: 87.3
