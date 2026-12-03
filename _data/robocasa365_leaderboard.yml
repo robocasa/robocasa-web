@@ -13,10 +13,10 @@ policies:
   short_name: HexaShell
   model_type: Agent
   color: '#64748b'
-  score: 85.6
+  score: 79.5
   atomic_seen: 91.1
   composite_seen: 85.0
-  composite_unseen: 80.0
+  composite_unseen: 61.0
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/HexaShell-1.5_2026_10_31.md
   code_url: https://github.com/HexaFuture/HexaShell
@@ -46,7 +46,7 @@ policies:
   type: agentic
   submitter: Cog-WM Team
   icon: Cog-WM-LHMM_2026_11_04.png
-  accent: '#a62727'
+  accent: '#a72828'
 - rank: 3
   name: Awomo-0.5I
   short_name: Awomo-0.5I
