@@ -70,27 +70,6 @@ policies:
   wandb: N/A
   hidden: true
 - rank: 4
-  name: minionx
-  short_name: minionx
-  model_type: VLA
-  color: '#64748b'
-  score: 62.6
-  atomic_seen: 81.8
-  composite_seen: 60.0
-  composite_unseen: 43.6
-  training_config:
-    batch_size: 256
-    num_training_steps: 800
-    num_training_steps_display: '800'
-  submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/minionx_2026_10_19.md
-  code_url: null
-  checkpoint_url: null
-  open_source: 'no'
-  submitter: novaxbot
-  icon: minionx_2026_10_19.png
-  accent: '#fcc315'
-  wandb: N/A
-- rank: 5
   name: Awomo-0.5V
   short_name: Awomo-0.5V
   model_type: WAM
@@ -112,7 +91,7 @@ policies:
   accent: '#4cbed3'
   wandb: N/A
   hidden: true
-- rank: 6
+- rank: 5
   name: Motubrain 2.0
   short_name: Motubrain 2.0
   model_type: WAM
@@ -132,7 +111,7 @@ policies:
   submitter: Motubrain team
   icon: motubrain2_2026_11_10.png
   accent: '#111111'
-- rank: 7
+- rank: 6
   name: Axiom-0
   short_name: Axiom-0
   model_type: VLA
@@ -152,6 +131,27 @@ policies:
   submitter: 4Axiom Robotics
   icon: Axiom-0_2026_10_01.png
   accent: '#033a8c'
+  wandb: N/A
+- rank: 7
+  name: minionx
+  short_name: minionx
+  model_type: VLA
+  color: '#64748b'
+  score: 61.6
+  atomic_seen: 79.6
+  composite_seen: 60.0
+  composite_unseen: 42.9
+  training_config:
+    batch_size: 256
+    num_training_steps: 800
+    num_training_steps_display: '800'
+  submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/minionx_2026_10_19.md
+  code_url: null
+  checkpoint_url: null
+  open_source: 'no'
+  submitter: novaxbot
+  icon: minionx_2026_10_19.png
+  accent: '#fcc315'
   wandb: N/A
 - rank: 8
   name: Innata-0-WAM
