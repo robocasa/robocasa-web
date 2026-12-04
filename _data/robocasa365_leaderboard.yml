@@ -130,6 +130,8 @@ policies:
   checkpoint_url: https://huggingface.co/Motubrain/Motubrain2.0-robocasa365
   open_source: 'yes'
   submitter: Motubrain team
+  icon: motubrain2_2026_11_10.png
+  accent: '#111111'
 - rank: 7
   name: Axiom-0
   short_name: Axiom-0
