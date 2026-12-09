@@ -297,7 +297,6 @@ policies:
   submitter: Toyota Research Institute
   icon: MIRA_2026_10_28.png
   accent: '#111111'
-  type: agentic
 - rank: 15
   name: LoopWAM
   short_name: LoopWAM
