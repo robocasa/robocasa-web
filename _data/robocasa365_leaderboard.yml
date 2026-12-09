@@ -68,7 +68,6 @@ policies:
   icon: Awomo-0.5I_2026_10_09.svg
   accent: '#4cbed3'
   wandb: N/A
-  hidden: true
 - rank: 4
   name: Awomo-0.5V
   short_name: Awomo-0.5V
@@ -90,7 +89,6 @@ policies:
   icon: Awomo-0.5V_2026_10_09.svg
   accent: '#4cbed3'
   wandb: N/A
-  hidden: true
 - rank: 5
   name: Motubrain 2.0
   short_name: Motubrain 2.0
