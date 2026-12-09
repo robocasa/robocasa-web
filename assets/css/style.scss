@@ -1021,7 +1021,7 @@ body.rc-leaderboard-page-body .main-content {
 
 .rc-lb-table {
   width: 100%;
-  min-width: 60rem;
+  min-width: 70rem;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -1041,7 +1041,7 @@ body.rc-leaderboard-page-body .main-content {
 .rc-lb-table thead th {
   background: linear-gradient(180deg, #6d28d9 0%, #5b21b6 100%);
   color: #f3f4f6;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0;
@@ -1051,6 +1051,17 @@ body.rc-leaderboard-page-body .main-content {
   box-shadow: none;
   padding-top: 0.8rem;
   padding-bottom: 0.8rem;
+}
+
+@media (min-width: 701px) {
+  .main-content .rc-lb-table thead th {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .main-content .rc-lb-table thead th.rc-lb-sortable {
+    padding-right: 1rem;
+  }
 }
 
 .rc-lb-table thead th:not(:last-child) {
