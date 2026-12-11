@@ -923,7 +923,25 @@ body.rc-leaderboard-page-body .main-content {
   color: #6d28d9;
 }
 
-.rc-lb-info-submit p.rc-lb-data-note__body {
+.rc-lb-takedown {
+  max-width: 90rem;
+  margin: 0 auto 1.75rem;
+}
+
+.rc-lb-data-note--warn {
+  border-left-color: #d97706;
+}
+
+.rc-lb-data-note--warn .rc-lb-data-note__title {
+  background: #fef3c7;
+}
+
+.rc-lb-data-note--warn .rc-lb-data-note__title svg {
+  color: #d97706;
+}
+
+.rc-lb-info-submit p.rc-lb-data-note__body,
+.rc-lb-takedown p.rc-lb-data-note__body {
   margin: 0;
   padding: 0.7rem 1rem 0.8rem;
   color: #374151;
