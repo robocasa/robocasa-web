@@ -469,6 +469,26 @@ policies:
   accent: '#aa4ee2'
   note: null
 - rank: 23
+  name: GR00T N1.7
+  short_name: GR00T N1.7
+  model_type: VLA
+  color: '#64748b'
+  score: 29.8
+  atomic_seen: 65.4
+  composite_seen: 13.5
+  composite_unseen: 6.0
+  training_config:
+    batch_size: 512
+    num_training_steps: 60000
+    num_training_steps_display: 60,000
+  submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/gr00t_n1.7_2026_12_10.md
+  code_url: N/A
+  checkpoint_url: N/A
+  open_source: 'no'
+  submitter: RoboCasa Team
+  icon: gr00t_n1.7_2026_12_10.svg
+  accent: '#76b900'
+- rank: 24
   name: GR00T N1.5
   short_name: GR00T N1.5
   model_type: VLA
@@ -490,7 +510,7 @@ policies:
   accent: '#76b900'
   wandb: https://wandb.ai/snasiriany/huggingface/runs/ie66zrqa
   note: null
-- rank: 24
+- rank: 25
   name: LY-GWM-RoboCasa
   short_name: LY-GWM-RoboCasa
   model_type: VLA + WM
@@ -511,7 +531,7 @@ policies:
   icon: ly_gwm_robocasa_human300_2026_09_20.png
   accent: '#0488e5'
   wandb: N/A
-- rank: 25
+- rank: 26
   name: GR00T N1.6
   short_name: GR00T N1.6
   model_type: VLA
@@ -532,7 +552,7 @@ policies:
   icon: gr00t_n1.6_2026_05_14.svg
   accent: '#76b900'
   note: null
-- rank: 26
+- rank: 27
   name: GigaWorld-Policy 0.1
   short_name: GigaWorld-Policy 0.1
   model_type: WAM
@@ -553,7 +573,7 @@ policies:
   icon: gwp01_2026_05_11.png
   accent: '#111111'
   note: null
-- rank: 27
+- rank: 28
   name: π0.5
   short_name: π0.5
   model_type: VLA
@@ -575,7 +595,7 @@ policies:
   accent: '#111111'
   wandb: https://wandb.ai/snasiriany/openpi/runs/9geuchwa?nw=nwusersnasiriany
   note: null
-- rank: 28
+- rank: 29
   name: π0
   short_name: π0
   model_type: VLA
@@ -597,7 +617,7 @@ policies:
   accent: '#111111'
   wandb: https://wandb.ai/snasiriany/openpi/runs/lkype54o?nw=nwusersnasiriany
   note: null
-- rank: 29
+- rank: 30
   name: Azero-Robotics-1
   short_name: Azero-Robotics-1
   model_type: VLA
@@ -619,7 +639,7 @@ policies:
   wandb: https://wandb.ai/yuxin-soundai-soundai/robocasa365/runs/7711y2ka
   hidden: true
   note: null
-- rank: 30
+- rank: 31
   name: Diffusion Policy
   short_name: Diffusion Policy
   model_type: Visuomotor
