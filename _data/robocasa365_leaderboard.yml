@@ -152,6 +152,7 @@ policies:
   icon: minionx_2026_10_19.png
   accent: '#fcc315'
   wandb: N/A
+  hidden: true
 - rank: 8
   name: Innata-0-WAM
   short_name: Innata-0-WAM
