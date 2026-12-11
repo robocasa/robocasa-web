@@ -1,4 +1,4 @@
-updated_at: "12/09/2026"
+updated_at: "12/11/2026"
 benchmark_name: Multi-Task Learning
 metric_label: Average task success rate
 evaluation_split: Pretrain scenes
@@ -23,10 +23,10 @@ policies:
   checkpoint_url: N/A
   open_source: 'yes'
   type: agentic
-  hidden: true
   submitter: HexaFuture
   icon: HexaShell-1.5_2026_10_31.png
   accent: '#111111'
+  hidden: true
 - rank: 2
   name: Cog-WM LHMM
   short_name: Cog-WM LHMM
