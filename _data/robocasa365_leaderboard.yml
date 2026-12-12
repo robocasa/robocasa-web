@@ -1,4 +1,4 @@
-updated_at: "12/11/2026"
+updated_at: "12/12/2026"
 benchmark_name: Multi-Task Learning
 metric_label: Average task success rate
 evaluation_split: Pretrain scenes
@@ -484,9 +484,9 @@ policies:
     num_training_steps: 60000
     num_training_steps_display: 60,000
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/gr00t_n1.7_2026_12_10.md
-  code_url: N/A
-  checkpoint_url: N/A
-  open_source: 'no'
+  code_url: https://github.com/robocasa-benchmark/GR00T-N1.7
+  checkpoint_url: https://huggingface.co/sepnasiriany/gr00t-n1.7-robocasa365-pretrain-human300
+  open_source: 'yes'
   submitter: RoboCasa Team
   icon: gr00t_n1.7_2026_12_10.svg
   accent: '#76b900'
