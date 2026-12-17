@@ -1,4 +1,4 @@
-updated_at: "12/15/2026"
+updated_at: "12/17/2026"
 benchmark_name: Multi-Task Learning
 metric_label: Average task success rate
 evaluation_split: Pretrain scenes
@@ -13,10 +13,10 @@ policies:
   short_name: HexaShell
   model_type: Agent
   color: '#64748b'
-  score: 72.3
+  score: 77.1
   atomic_seen: 84.4
   composite_seen: 70.0
-  composite_unseen: 61.0
+  composite_unseen: 76.1
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/HexaShell-1.5_2026_10_31.md
   code_url: https://github.com/HexaFuture/HexaShell
