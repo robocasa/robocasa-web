@@ -74,16 +74,12 @@ image: /assets/images/og-image.png
         Submit your model
       </a>
     </div>
-    <div class="rc-lb-filters" role="radiogroup" aria-labelledby="rc-lb-agent-filter-label">
-      <span class="rc-lb-filters__label" id="rc-lb-agent-filter-label">Show</span>
-      <button type="button" class="rc-lb-filter is-on" data-value="all" role="radio" aria-checked="true">
-        <span class="rc-lb-filter__dot" aria-hidden="true"></span>All<span class="rc-lb-filter__count">{{ visible_policies | size }}</span>
+    <div class="rc-lb-filters" role="radiogroup" aria-label="Submission type">
+      <button type="button" class="rc-lb-filter is-on" data-value="standard" role="radio" aria-checked="true">
+        <span class="rc-lb-filter__dot" aria-hidden="true"></span>Standard<span class="rc-lb-filter__count">{{ visible_policies | size | minus: agentic_count }}</span>
       </button>
       <button type="button" class="rc-lb-filter" data-value="agentic" role="radio" aria-checked="false">
         <span class="rc-lb-filter__dot" aria-hidden="true"></span>Agentic<span class="rc-lb-filter__count">{{ agentic_count }}</span>
-      </button>
-      <button type="button" class="rc-lb-filter" data-value="standard" role="radio" aria-checked="false">
-        <span class="rc-lb-filter__dot" aria-hidden="true"></span>Non agentic<span class="rc-lb-filter__count">{{ visible_policies | size | minus: agentic_count }}</span>
       </button>
     </div>
     <div class="rc-lb-table-wrap">
@@ -108,10 +104,10 @@ image: /assets/images/og-image.png
               <span>Model</span>
             </th>
             <th>
-              <span>Type</span>
+              <span data-show-for="standard">Type</span><span data-show-for="agentic" hidden>Agent</span>
             </th>
             <th>
-              <span>Submitter</span>
+              <span data-show-for="standard">Submitter</span><span data-show-for="agentic" hidden>Type</span>
             </th>
             <th class="rc-lb-sortable" data-sort-key="overall" data-sort-type="number">
               <span>Overall</span><span class="rc-lb-sort-indicator" aria-hidden="true"></span>
@@ -158,6 +154,7 @@ image: /assets/images/og-image.png
                 {% else %}
                   <span class="rc-lb-policy-icon rc-lb-policy-icon--letter" aria-hidden="true">{{ policy.name | slice: 0 }}</span>
                 {% endif %}
+                {% if policy.type == "agentic" %}<div class="rc-lb-policy-text">{% endif %}
                 <a class="rc-lb-policy-name rc-lb-policy-name-link" style="--rc-lb-accent: {{ policy_accent }};" href="{{ policy.submission_url | default: policy.checkpoint_url }}" title="Submission details markdown" target="_blank" rel="noopener noreferrer">
                   {% if policy.short_name == "pi0" %}
                     π<sub class="rc-lb-subscript">0</sub>
@@ -167,8 +164,34 @@ image: /assets/images/og-image.png
                     {{ policy.name }}
                   {% endif %}
                 </a>
+                {% if policy.type == "agentic" %}<span class="rc-lb-policy-meta">{{ policy.submitter }}</span></div>{% endif %}
               </div>
             </td>
+            {% comment %}Agentic rows show Agent then Type; standard rows show Type then Submitter.{% endcomment %}
+            {% if policy.type == "agentic" %}
+            <td class="rc-lb-agent-cell">
+              {% if policy.agent %}
+              <div class="rc-lb-policy-cell">
+                {% assign agent_lower = policy.agent | downcase %}
+                {% if agent_lower contains "gpt" %}
+                  <span class="rc-lb-policy-icon" aria-hidden="true"><img src="/assets/images/agent_icons/openai.png" alt=""></span>
+                {% elsif agent_lower contains "claude" %}
+                  <span class="rc-lb-policy-icon" aria-hidden="true"><img src="/assets/images/agent_icons/claude.png" alt=""></span>
+                {% endif %}
+                <div class="rc-lb-policy-text">
+                  <span class="rc-lb-agent-name">{{ policy.agent }}</span>
+                  {% if policy.agent_effort %}<span class="rc-lb-policy-meta">{{ policy.agent_effort }}</span>{% endif %}
+                </div>
+              </div>
+              {% endif %}
+            </td>
+            <td class="rc-lb-type-cell">
+              {%- if policy.model_type -%}
+                {%- assign type_class = policy.model_type | downcase | replace: " + ", "-" | replace: " ", "-" -%}
+                <span class="rc-lb-type-badge rc-lb-type-badge--{{ type_class }}"{% if policy.base_policy %} title="Built on {{ policy.base_policy }}"{% endif %}>{{ policy.model_type }}</span>
+              {%- endif -%}
+            </td>
+            {% else %}
             <td class="rc-lb-type-cell">
               {%- if policy.model_type -%}
                 {%- assign type_class = policy.model_type | downcase | replace: " + ", "-" | replace: " ", "-" -%}
@@ -184,6 +207,7 @@ image: /assets/images/og-image.png
                 {{ policy.submitter }}
               {%- endif -%}
             </td>
+            {% endif %}
             <td><span class="rc-lb-score-pill">{{ policy.score }}</span></td>
             <td class="rc-lb-metric">{{ policy.atomic_seen }}%</td>
             <td class="rc-lb-metric">{{ policy.composite_seen }}%</td>
@@ -198,7 +222,7 @@ image: /assets/images/og-image.png
         </tbody>
       </table>
       {% assign gr00t_n15 = leaderboard.policies | where: "name", "GR00T N1.5" | first %}
-      <p class="rc-lb-footnote">
+      <p class="rc-lb-footnote" data-show-for="standard">
         <span class="rc-lb-footnote-label">Note:</span>
         For fairness and consistency,
         <a class="rc-lb-footnote-link" href="{{ gr00t_n15.submission_url | default: gr00t_n15.checkpoint_url }}" title="Submission details markdown" target="_blank" rel="noopener noreferrer">GR00T N1.5</a>
@@ -216,7 +240,7 @@ image: /assets/images/og-image.png
           <span class="rc-lb-info-step">1</span>
           <span class="rc-lb-info-title">Benchmark scope</span>
         </h2>
-        <div class="rc-lb-info-body">
+        <div class="rc-lb-info-body" data-show-for="standard">
           <p>
             RoboCasa365 is a large-scale benchmark for generalist robot policies spanning 365 everyday tasks
             across 2,500 diverse kitchen environments. This leaderboard focuses on the multi-task
@@ -230,6 +254,20 @@ image: /assets/images/og-image.png
             benchmark spanning atomic manipulation and longer-horizon composite kitchen skills.
           </p>
         </div>
+        <div class="rc-lb-info-body" data-show-for="agentic" hidden>
+          <p>
+            RoboCasa365 is a large-scale benchmark for generalist robots spanning 365 everyday tasks
+            across 2,500 diverse kitchen environments. Agentic systems are listed separately from the
+            standard leaderboard because they use different resources at test time.
+          </p>
+          <p>
+            This leaderboard accepts two kinds of agentic entries. <strong>Agent-only</strong> entries use a general-purpose
+            foundation model to control the robot directly, for example by writing code. <strong>Hybrid</strong> entries
+            pair such a model, acting as a high-level agentic planner, with a learned low-level policy
+            (e.g. a robot foundation model). The policy must follow the same training-data rules as the
+            standard leaderboard.
+          </p>
+        </div>
       </article>
 
       <article id="rc365-evaluation" class="rc-lb-info-block">
@@ -237,7 +275,7 @@ image: /assets/images/og-image.png
           <span class="rc-lb-info-step">2</span>
           <span class="rc-lb-info-title">How we evaluate</span>
         </h2>
-        <div class="rc-lb-info-body">
+        <div class="rc-lb-info-body" data-show-for="standard">
           <p>
             For this first release, the <strong>Overall</strong> score is the published average task success rate
             on the 50-task multi-task benchmark. It aggregates three evaluation splits:
@@ -255,6 +293,23 @@ image: /assets/images/og-image.png
             and evaluated <strong>zero-shot</strong> for generalization to novel composite tasks.
           </p>
         </div>
+        <div class="rc-lb-info-body" data-show-for="agentic" hidden>
+          <p>
+            The <strong>Overall</strong> score is the average task success rate on the 50-task benchmark.
+            It aggregates three evaluation splits:
+            <strong>Atomic-Seen</strong> ({{ leaderboard.split_counts.atomic_seen }} tasks),
+            <strong>Composite-Seen</strong> ({{ leaderboard.split_counts.composite_seen }} tasks), and
+            <strong>Composite-Unseen</strong> ({{ leaderboard.split_counts.composite_unseen }} tasks).
+            For more details, see our
+            <a href="https://robocasa.ai/docs/build/html/datasets/datasets_overview.html" target="_blank" rel="noopener noreferrer">benchmarking documentation</a>.
+          </p>
+          <p>
+            Agentic entries are scored on the same 50-task benchmark as the standard leaderboard,
+            spanning atomic manipulation and longer-horizon composite kitchen skills. Submitters run
+            the full 50-task evaluation and provide access to their code, any policy checkpoint, and
+            the model API. We rerun a subset of tasks with our own seeds before listing an entry.
+          </p>
+        </div>
       </article>
     </div>
 
@@ -267,28 +322,28 @@ image: /assets/images/og-image.png
         To submit your model, go to the
         <a href="https://github.com/robocasa-benchmark/leaderboard" target="_blank" rel="noopener noreferrer">RoboCasa leaderboard repository</a>,
         add a JSON file following the template in the README, and open a pull request that places it in the
-        <code>submissions/standard/</code> folder (agentic entries go in <code>submissions/agentic/</code>, see below). After we verify and merge, the results will appear on this page.
+        <code data-show-for="standard">submissions/standard/</code><code data-show-for="agentic" hidden>submissions/agentic/</code> folder. After we verify and merge, the results will appear on this page.
       </p>
     </aside>
 
-    <aside id="rc365-requirements" class="rc-lb-info-submit rc-lb-info-requirements">
+    <aside id="rc365-requirements" class="rc-lb-info-submit rc-lb-info-requirements" data-show-for="standard">
       <h2 class="rc-lb-info-heading">
         <span class="rc-lb-info-step">4</span>
-        <span class="rc-lb-info-title">Standard submissions</span>
+        <span class="rc-lb-info-title">Requirements</span>
       </h2>
       <ol class="rc-lb-submit-reqs">
-        <li><strong>Novel model.</strong> A submission must be a distinct model: a new architecture, training recipe, or data approach. A short fine-tune, LoRA adapter, or minor post-training run on an existing entry is not a new submission.</li>
-        <li><strong>Novelty in the model or the data.</strong> A new architecture qualifies, and so does an established architecture trained on a new pretraining dataset or data mixture (non RoboCasa data). Side outputs the policy never uses at test time do not count as the novelty.</li>
-        <li><strong>Attribute your base.</strong> If your submission wraps or extends another team's checkpoint, say so clearly: which parts are frozen, which you trained, and how much data you used.</li>
-        <li><strong>Training data.</strong> The only RoboCasa data allowed is the <code>pretrain_human300</code> dataset, used unaltered. Do not add <a href="/docs/build/html/use_cases/subtask_annotations.html" target="_blank" rel="noopener noreferrer">subtask annotations</a> or finetune on any other RoboCasa data beyond it, so every submission is compared on equal data.</li>
-        <li><strong>Paper.</strong> An arXiv link is required so others can see your methodology and how the results were obtained.</li>
+        <li><strong>Novel model:</strong> A submission must be a distinct model: a new architecture, training recipe, or data approach. A short fine-tune, LoRA adapter, or minor post-training run on an existing entry is not a new submission.</li>
+        <li><strong>Novelty in the model or the data:</strong> A new architecture qualifies, and so does an established architecture trained on a new pretraining dataset or data mixture (non RoboCasa data). Side outputs the policy never uses at test time do not count as the novelty.</li>
+        <li><strong>Attribute your base:</strong> If your submission wraps or extends another team's checkpoint, say so clearly: which parts are frozen, which you trained, and how much data you used.</li>
+        <li><strong>Training data:</strong> The only RoboCasa data allowed is the <code>pretrain_human300</code> dataset, used unaltered. Do not add <a href="/docs/build/html/use_cases/subtask_annotations.html" target="_blank" rel="noopener noreferrer">subtask annotations</a> or finetune on any other RoboCasa data beyond it, so every submission is compared on equal data.</li>
+        <li><strong>Paper:</strong> An arXiv link is required so others can see your methodology and how the results were obtained.</li>
       </ol>
     </aside>
 
-    <aside id="rc365-agentic" class="rc-lb-info-submit rc-lb-info-requirements">
+    <aside id="rc365-agentic" class="rc-lb-info-submit rc-lb-info-requirements" data-show-for="agentic" hidden>
       <h2 class="rc-lb-info-heading">
-        <span class="rc-lb-info-step">5</span>
-        <span class="rc-lb-info-title">Agentic submissions</span>
+        <span class="rc-lb-info-step">4</span>
+        <span class="rc-lb-info-title">Requirements</span>
       </h2>
       <p>
         Agentic entries wrap an unchanged base policy with added components such as a planner, memory, retries, or tool use.
@@ -297,11 +352,12 @@ image: /assets/images/og-image.png
         <a href="https://github.com/robocasa-benchmark/leaderboard" target="_blank" rel="noopener noreferrer">repository README</a>.
       </p>
       <ol class="rc-lb-submit-reqs">
-        <li><strong>Novelty.</strong> Either a new model or a novel agentic harness framework. Using an existing model with an existing coding agent for basic steering does not qualify.</li>
-        <li><strong>Training data.</strong> Same rule as standard submissions: the only RoboCasa data allowed is the <code>pretrain_human300</code> dataset, used unaltered. This applies to every trained component, including the base policy, planner, and any other learned modules. The agent may practice in the simulator on the seen tasks in <code>pretrain_human300</code>, but it cannot use target data, and nothing may be developed on or written specifically for the 16 composite unseen tasks.</li>
-        <li><strong>Scope.</strong> Policy observations only (no privileged simulator state). No ground-truth success signal during an episode. Cross-episode memory must be disclosed.</li>
-        <li><strong>Reproducibility.</strong> Public repo, pinned dependencies, and one-prompt setup. For closed-API planners: provider, model ID, settings, and a test key with enough quota for one full eval. For closed-source code or checkpoints, grant access on GitHub to <a href="https://github.com/Abhiram824" target="_blank" rel="noopener noreferrer">Abhiram824</a> and on Hugging Face to <a href="https://huggingface.co/Abhi03" target="_blank" rel="noopener noreferrer">Abhi03</a>.</li>
-        <li><strong>Paper.</strong> An arXiv link is required so others can see your methodology and how the results were obtained.</li>
+        <li><strong>Novelty:</strong> Either a new model or a novel agentic harness framework. Using an existing model with an existing coding agent for basic steering does not qualify.</li>
+        <li><strong>Best agent-only:</strong> An agent-only submission must beat the highest Overall score among listed agent-only entries that use the same agent model (e.g. a new GPT-6.2-Astra entry must beat the best listed GPT-6.2-Astra entry). This does not apply to hybrid entries.</li>
+        <li><strong>Training data:</strong> For hybrid submissions, unaltered <code>pretrain_human300</code> is the only RoboCasa data the low-level policy may train on (the same rule as standard submissions). This applies to every trained component, including the base policy, planner, and any other learned modules. The agent may practice in the simulator on the seen tasks in <code>pretrain_human300</code>, but it cannot use target data, and nothing may be developed on or written specifically for the 16 composite unseen tasks.</li>
+        <li><strong>Scope:</strong> The agent may use only the observations a policy gets, with no privileged simulator state and no ground-truth success signal during an episode. Any memory carried across episodes must be disclosed.</li>
+        <li><strong>Reproducibility:</strong> Share the harness and evaluation repo, with pinned dependencies and a one-prompt setup. If the planner uses a closed API, give us the provider, model ID, settings, and a test key with enough quota for one full eval. If the code or checkpoints are closed source, grant access on GitHub to <a href="https://github.com/Abhiram824" target="_blank" rel="noopener noreferrer">Abhiram824</a> and on Hugging Face to <a href="https://huggingface.co/Abhi03" target="_blank" rel="noopener noreferrer">Abhi03</a>.</li>
+        <li><strong>Paper:</strong> An arXiv link is required so others can see your methodology and how the results were obtained.</li>
       </ol>
       <div class="rc-lb-data-note" role="note">
         <div class="rc-lb-data-note__title">
@@ -399,12 +455,17 @@ image: /assets/images/og-image.png
     }
 
     var filterButtons = Array.from(root.querySelectorAll(".rc-lb-filter"));
-    var filterValue = "all";
+    var filterValue = "standard";
 
     function applyFilters() {
+      root.classList.toggle("is-agentic", filterValue === "agentic");
+      table.classList.toggle("is-agentic", filterValue === "agentic");
+      root.querySelectorAll("[data-show-for]").forEach(function(el) {
+        el.hidden = el.getAttribute("data-show-for") !== filterValue;
+      });
       var rows = Array.from(tbody.querySelectorAll("tr"));
       rows.forEach(function(row) {
-        row.hidden = filterValue !== "all" && row.getAttribute("data-type") !== filterValue;
+        row.hidden = row.getAttribute("data-type") !== filterValue;
       });
       updateDisplayedRanks(rows);
     }

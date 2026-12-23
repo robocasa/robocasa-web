@@ -832,14 +832,30 @@ body.rc-leaderboard-page-body .main-content {
   color: #be185d;
 }
 
-.rc-lb-type-badge--agent,
-.rc-lb-type-badge--agent-wam,
-.rc-lb-type-badge--agent-wm,
-.rc-lb-type-badge--agent-vla,
-.rc-lb-type-badge--agent-vla-wm,
-.rc-lb-type-badge--agent-visuomotor {
+.rc-lb-type-badge--agent {
   background: #dcfce7;
   color: #15803d;
+}
+
+.rc-lb-type-badge--agent-wam,
+.rc-lb-type-badge--agent-wm {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.rc-lb-type-badge--agent-vla {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.rc-lb-type-badge--agent-vla-wm {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.rc-lb-type-badge--agent-visuomotor {
+  background: #f1f5f9;
+  color: #475569;
 }
 
 /* Info block: one panel + 2-column row + submit band (distinct from “three equal cards” layouts) */
@@ -1065,7 +1081,9 @@ body.rc-leaderboard-page-body .main-content {
   letter-spacing: 0;
   line-height: 1.2;
   white-space: nowrap;
-  border-bottom: 1px solid #454850;
+  border-top: none;
+  border-bottom: none;
+  border-left-color: transparent;
   box-shadow: none;
   padding-top: 0.8rem;
   padding-bottom: 0.8rem;
@@ -1084,6 +1102,11 @@ body.rc-leaderboard-page-body .main-content {
 
 .rc-lb-table thead th:not(:last-child) {
   border-right: 1px solid #7c3aed;
+}
+
+/* Left edge matches the divider so it is as wide as the body's grid line. */
+.rc-lb-table thead th:not(:first-child) {
+  border-left-color: #7c3aed;
 }
 
 .rc-lb-table thead th.rc-lb-sortable {
@@ -1130,6 +1153,7 @@ body.rc-leaderboard-page-body .main-content {
 
 .rc-lb-table thead th:last-child {
   border-radius: 0;
+  border-right-color: transparent;
 }
 
 .rc-lb-table thead th:nth-child(5),
@@ -1309,8 +1333,119 @@ body.rc-leaderboard-page-body .main-content {
 .rc-lb-policy-meta {
   display: block;
   color: #6b7280;
-  font-size: 0.86rem;
-  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 0.32rem;
+  white-space: nowrap;
+}
+
+.rc-lb-policy-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.rc-lb-agent-name {
+  white-space: nowrap;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Agentic tab: the page accents turn green. */
+.rc-leaderboard-page.is-agentic .rc-lb-hero {
+  background:
+    radial-gradient(840px 280px at 50% -60px, rgba(21, 128, 61, 0.26), rgba(21, 128, 61, 0)),
+    linear-gradient(180deg, #edf9f0 0%, #ffffff 75%);
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-title-365 {
+  color: #15803d;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-hero-home {
+  border-color: #86efac;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-hero-home:hover {
+  color: #166534;
+  border-color: #14532d;
+  background: #f0fdf4;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-submit-link:hover {
+  color: #166534;
+  border-color: #166534;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-info-cluster {
+  border-color: #d3ecdb;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-info-cluster::before {
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 35%, #15803d 65%, #22c55e 100%);
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-info-top {
+  border-bottom-color: rgba(21, 128, 61, 0.14);
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-info-requirements {
+  border-top-color: rgba(21, 128, 61, 0.14);
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-info-step {
+  background: #15803d;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-data-note:not(.rc-lb-data-note--warn) {
+  border-left-color: #15803d;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-data-note:not(.rc-lb-data-note--warn) .rc-lb-data-note__title {
+  background: #dcfce7;
+}
+
+.rc-leaderboard-page.is-agentic .rc-lb-data-note:not(.rc-lb-data-note--warn) .rc-lb-data-note__title svg {
+  color: #15803d;
+}
+
+/* Agentic tab: Agent and Type take the Type and Submitter columns, and the table turns green. */
+.rc-lb-table.is-agentic col:nth-child(3) { width: 15.75% !important; }
+.rc-lb-table.is-agentic col:nth-child(4) { width: 9.75% !important; }
+
+.rc-lb-table.is-agentic thead th:nth-child(3) {
+  text-align: left;
+}
+
+.rc-lb-table.is-agentic thead th:nth-child(4) {
+  text-align: center;
+}
+
+.rc-lb-table.is-agentic thead th {
+  background: linear-gradient(180deg, #15803d 0%, #166534 100%);
+}
+
+.rc-lb-table.is-agentic thead th:not(:last-child) {
+  border-right-color: #16a34a;
+}
+
+.rc-lb-table.is-agentic thead th:not(:first-child) {
+  border-left-color: #16a34a;
+}
+
+.rc-lb-table.is-agentic thead th.rc-lb-sortable:hover {
+  background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+}
+
+.rc-lb-table.is-agentic thead th.is-sorted-desc .rc-lb-sort-indicator::after {
+  border-top-color: #86efac;
+}
+
+.rc-lb-table.is-agentic .rc-lb-score-pill {
+  background: #e3f6e9;
 }
 
 .rc-lb-table a {
@@ -1373,6 +1508,9 @@ body.rc-leaderboard-page-body .main-content {
   .rc-lb-table col:nth-child(7) { width: 5.8rem !important; }
   .rc-lb-table col:nth-child(8) { width: 6.2rem !important; }
   .rc-lb-table col:nth-child(9) { width: 4.4rem !important; }
+  .rc-lb-table.is-agentic { width: 53.5rem; }
+  .rc-lb-table.is-agentic col:nth-child(3) { width: 8.8rem !important; }
+  .rc-lb-table.is-agentic col:nth-child(4) { width: 5.8rem !important; }
 
   .rc-lb-table th,
   .rc-lb-table td {
@@ -1392,6 +1530,7 @@ body.rc-leaderboard-page-body .main-content {
 
   .rc-lb-table tbody td,
   .rc-lb-policy-name,
+  .rc-lb-agent-name,
   .rc-lb-metric,
   .rc-lb-rank-badge {
     font-size: 0.78rem;
