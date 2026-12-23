@@ -198,6 +198,7 @@ policies:
   submitter: RoboCasa Team
   icon: Astra-6.2_2026_12_23.png
   accent: '#111111'
+  hidden: true
 - rank: 10
   name: Paimon-0
   short_name: Paimon-0
@@ -533,6 +534,7 @@ policies:
   submitter: RoboCasa Team
   icon: Opus-5.5_2026_12_23.png
   accent: '#d97757'
+  hidden: true
 - rank: 26
   name: GR00T N1.5
   short_name: GR00T N1.5
