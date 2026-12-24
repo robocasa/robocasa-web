@@ -209,7 +209,7 @@ policies:
   composite_unseen: 61.1
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/Astra-6.2_2026_12_23.md
-  code_url: https://github.com/robocasa/robocasa/tree/agent-eval
+  code_url: https://github.com/robocasa/robocasa/tree/2273d8cfeb7540045906b0e3a0ea2d109348ad5e/robocasa/scripts/agent_eval
   checkpoint_url: N/A
   open_source: 'yes'
   type: agentic
@@ -544,7 +544,7 @@ policies:
   composite_unseen: 24.1
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/Opus-5.5_2026_12_23.md
-  code_url: https://github.com/robocasa/robocasa/tree/agent-eval
+  code_url: https://github.com/robocasa/robocasa/tree/2273d8cfeb7540045906b0e3a0ea2d109348ad5e/robocasa/scripts/agent_eval
   checkpoint_url: N/A
   open_source: 'yes'
   type: agentic
