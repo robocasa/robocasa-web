@@ -23,6 +23,8 @@ policies:
   checkpoint_url: N/A
   open_source: 'no'
   type: agentic
+  agent: GPT-6.3-Astra
+  agent_effort: xhigh
   submitter: TermiTech X-Lab
   icon: TermiAgent-RSI_2026_12_06.png
   accent: '#3935d0'
