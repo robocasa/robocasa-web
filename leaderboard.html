@@ -258,14 +258,14 @@ image: /assets/images/og-image.png
           <p>
             RoboCasa365 is a large-scale benchmark for generalist robots spanning 365 everyday tasks
             across 2,500 diverse kitchen environments. Agentic systems are listed separately from the
-            standard leaderboard because they use different resources at test time.
+            non agentic leaderboard because they use different resources at test time.
           </p>
           <p>
             This leaderboard accepts two kinds of agentic entries. <strong>Agent-only</strong> entries use a general-purpose
             foundation model to control the robot directly, for example by writing code. <strong>Hybrid</strong> entries
             pair such a model, acting as a high-level agentic planner, with a learned low-level policy
             (e.g. a robot foundation model). The policy must follow the same training-data rules as the
-            standard leaderboard.
+            non agentic leaderboard.
           </p>
         </div>
       </article>
@@ -304,7 +304,7 @@ image: /assets/images/og-image.png
             <a href="https://robocasa.ai/docs/build/html/datasets/datasets_overview.html" target="_blank" rel="noopener noreferrer">benchmarking documentation</a>.
           </p>
           <p>
-            Agentic entries are scored on the same 50-task benchmark as the standard leaderboard,
+            Agentic entries are scored on the same 50-task benchmark as the non agentic leaderboard,
             spanning atomic manipulation and longer-horizon composite kitchen skills. Submitters run
             the full 50-task evaluation and provide access to their code, any policy checkpoint, and
             the model API. We rerun a subset of tasks with our own seeds before listing an entry.
@@ -322,7 +322,7 @@ image: /assets/images/og-image.png
         To submit your model, go to the
         <a href="https://github.com/robocasa-benchmark/leaderboard" target="_blank" rel="noopener noreferrer">RoboCasa leaderboard repository</a>,
         add a JSON file following the template in the README, and open a pull request that places it in the
-        <code data-show-for="standard">submissions/standard/</code><code data-show-for="agentic" hidden>submissions/agentic/</code> folder. After we verify and merge, the results will appear on this page.
+        <code data-show-for="standard">submissions/non_agentic/</code><code data-show-for="agentic" hidden>submissions/agentic/</code> folder. After we verify and merge, the results will appear on this page.
       </p>
     </aside>
 
@@ -354,7 +354,7 @@ image: /assets/images/og-image.png
       <ol class="rc-lb-submit-reqs">
         <li><strong>Novelty:</strong> Either a new model or a novel agentic harness framework. Using an existing model with an existing coding agent for basic steering does not qualify.</li>
         <li><strong>Best agent-only:</strong> An agent-only submission must beat the highest Overall score among listed agent-only entries that use the same agent model (e.g. a new GPT-6.2-Astra entry must beat the best listed GPT-6.2-Astra entry). This does not apply to hybrid entries.</li>
-        <li><strong>Training data:</strong> For hybrid submissions, unaltered <code>pretrain_human300</code> is the only RoboCasa data the low-level policy may train on (the same rule as standard submissions). This applies to every trained component, including the base policy, planner, and any other learned modules. The agent may practice in the simulator on the seen tasks in <code>pretrain_human300</code>, but it cannot use target data, and nothing may be developed on or written specifically for the 16 composite unseen tasks.</li>
+        <li><strong>Training data:</strong> For hybrid submissions, unaltered <code>pretrain_human300</code> is the only RoboCasa data the low-level policy may train on (the same rule as non agentic submissions). This applies to every trained component, including the base policy, planner, and any other learned modules. The agent may practice in the simulator on the seen tasks in <code>pretrain_human300</code>, but it cannot use target data, and nothing may be developed on or written specifically for the 16 composite unseen tasks.</li>
         <li><strong>Scope:</strong> The agent may use only the observations a policy gets, with no privileged simulator state and no ground-truth success signal during an episode. Any memory carried across episodes must be disclosed.</li>
         <li><strong>Reproducibility:</strong> Share the harness and evaluation repo, with pinned dependencies and a one-prompt setup. If the planner uses a closed API, give us the provider, model ID, settings, and a test key with enough quota for one full eval. If the code or checkpoints are closed source, grant access on GitHub to <a href="https://github.com/Abhiram824" target="_blank" rel="noopener noreferrer">Abhiram824</a> and on Hugging Face to <a href="https://huggingface.co/Abhi03" target="_blank" rel="noopener noreferrer">Abhi03</a>.</li>
         <li><strong>Paper:</strong> An arXiv link is required so others can see your methodology and how the results were obtained.</li>
