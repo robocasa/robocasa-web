@@ -14,9 +14,9 @@ policies:
   model_type: Agent
   color: '#64748b'
   score: 93.2
-  atomic_seen: 94.26
-  composite_seen: 91.88
-  composite_unseen: 93.33
+  atomic_seen: 94.3
+  composite_seen: 91.9
+  composite_unseen: 93.3
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/TermiAgent-RSI_2026_12_06.md
   code_url: https://github.com/TermiTech-X-Lab/robocasa_GCWM_1.5_RSI
