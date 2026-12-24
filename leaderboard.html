@@ -76,7 +76,7 @@ image: /assets/images/og-image.png
     </div>
     <div class="rc-lb-filters" role="radiogroup" aria-label="Submission type">
       <button type="button" class="rc-lb-filter is-on" data-value="standard" role="radio" aria-checked="true">
-        <span class="rc-lb-filter__dot" aria-hidden="true"></span>Standard<span class="rc-lb-filter__count">{{ visible_policies | size | minus: agentic_count }}</span>
+        <span class="rc-lb-filter__dot" aria-hidden="true"></span>Non agentic<span class="rc-lb-filter__count">{{ visible_policies | size | minus: agentic_count }}</span>
       </button>
       <button type="button" class="rc-lb-filter" data-value="agentic" role="radio" aria-checked="false">
         <span class="rc-lb-filter__dot" aria-hidden="true"></span>Agentic<span class="rc-lb-filter__count">{{ agentic_count }}</span>
