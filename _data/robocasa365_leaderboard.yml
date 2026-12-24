@@ -209,16 +209,15 @@ policies:
   composite_unseen: 61.1
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/Astra-6.2_2026_12_23.md
-  code_url: N/A
+  code_url: https://github.com/robocasa/robocasa/tree/agent-eval
   checkpoint_url: N/A
-  open_source: 'no'
+  open_source: 'yes'
   type: agentic
   agent: GPT-6.2-Astra
   agent_effort: high
   submitter: RoboCasa Team
   icon: Astra-6.2_2026_12_23.png
   accent: '#111111'
-  hidden: true
 - rank: 11
   name: Paimon-0
   short_name: Paimon-0
@@ -545,16 +544,15 @@ policies:
   composite_unseen: 24.1
   training_config: {}
   submission_url: https://github.com/robocasa-benchmark/leaderboard/blob/main/submissions_md/Opus-5.5_2026_12_23.md
-  code_url: N/A
+  code_url: https://github.com/robocasa/robocasa/tree/agent-eval
   checkpoint_url: N/A
-  open_source: 'no'
+  open_source: 'yes'
   type: agentic
   agent: Claude Opus 5.5
   agent_effort: high
   submitter: RoboCasa Team
   icon: Opus-5.5_2026_12_23.png
   accent: '#d97757'
-  hidden: true
 - rank: 27
   name: GR00T N1.5
   short_name: GR00T N1.5
